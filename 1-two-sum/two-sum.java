@@ -1,17 +1,14 @@
 class Solution {
     public int[] twoSum(int[] nums, int target) {
         int n=nums.length;
-        int left=0; int right=1;
-        while(left <= n-1){
-            for(int i=right;i<n;i++){
-                if(nums[left]+nums[i]==target){
-                    return new int[]{left, i};
-                }
+        HashMap<Integer,Integer> hm=new HashMap<>();
+        for(int i=0;i<n;i++){
+            int remains=target-nums[i];
+            if(hm.containsKey(remains)){
+                return new int[]{i,hm.get(remains)};
             }
-            left++;
-            right=left+1;
+            hm.put(nums[i],i);
         }
-        return new int[]{-1,-1};
+        return new int[]{-1,-1};  
     }
-    
 }
