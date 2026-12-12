@@ -1,12 +1,18 @@
 class Solution {
     public boolean isPalindrome(int x) {
-        String s=Integer.toString(x);
-        int n=s.length();
-        for(int i=0;i<n;i++){
-            if(s.charAt(i)!=s.charAt(n-i-1)){
-                return false;
-            }
+        int y=x;
+        int reverse=0;
+        if(y<0){
+            return false;
         }
-        return true;
+        while(y!=0){
+            int mod=y%10;
+            reverse=reverse*10+mod;
+            y=y/10;
+        }
+        if(reverse==x){
+            return true;
+        }
+        return false;
     }
 }
